@@ -165,7 +165,7 @@ export default function HomePage() {
           description="Engineered to deliver authentic historical financial scenarios for students and finance professionals."
           items={[
             {
-              value: 500,
+              value: 8,
               suffix: "+",
               label: "Interactive case studies"
             },
