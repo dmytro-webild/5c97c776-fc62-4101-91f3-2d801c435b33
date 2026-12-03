@@ -35,7 +35,7 @@ export default function DashboardPage() {
             <span>Interactive Simulator Dashboard</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-            Investor Lab Analyst Terminal
+            Investor Lab Dashboard
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Track your virtual capital decisions, document master investor reveals, and consult the AI Educational Assistant.
