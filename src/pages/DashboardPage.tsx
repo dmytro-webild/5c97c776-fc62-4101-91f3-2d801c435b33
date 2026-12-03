@@ -5,6 +5,7 @@ import {
 } from "@/utils/subscriptionStore";
 import { INVESTMENT_CASES } from "@/data/investmentCases";
 import { 
+  ArrowLeft,
   BookOpen, 
   Bot, 
   Sparkles, 
@@ -21,11 +22,15 @@ export default function DashboardPage() {
   const walletAmount = tier === "Starter" ? "₹1,00,000" : tier === "Pro" ? "₹3,00,000" : "₹10,00,000";
 
   return (
-    <div className="py-24 px-[var(--gutter)] max-w-[var(--max-w)] mx-auto min-h-svh">
+    <div className="py-20 px-[var(--gutter)] max-w-[var(--max-w)] mx-auto min-h-svh">
       {/* Top Banner / Welcome */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-8">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs uppercase tracking-wider text-accent mb-3">
+          <Link to="/" className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-accent transition-colors mb-3">
+            <ArrowLeft className="size-3.5" />
+            <span>Back to Home</span>
+          </Link>
+          <div className="flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs uppercase tracking-wider text-accent mb-3 w-fit">
             <Zap className="size-3.5" />
             <span>Interactive Simulator Dashboard</span>
           </div>
