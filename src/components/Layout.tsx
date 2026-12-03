@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarGlassPlate from "@/components/navbars/NavbarGlassPlate";
 import FooterNotchReveal from "@/components/sections/footer/FooterNotchReveal";
+import AIChatbotFloating from "@/components/chatbot/AIChatbotFloating";
 
 export default function Layout() {
   return (
@@ -10,33 +11,37 @@ export default function Layout() {
           brand="Investor Lab"
           navItems={[
             {
+              name: "Dashboard",
+              href: "/dashboard"
+            },
+            {
               name: "Case Library",
-              href: "#cases"
+              href: "/#cases"
             },
             {
               name: "Learning Path",
-              href: "#platform"
+              href: "/#platform"
             },
             {
               name: "Pricing",
-              href: "#pricing"
+              href: "/#pricing"
             },
             {
               name: "Track Record",
-              href: "#work"
+              href: "/#work"
             },
             {
               name: "FAQ",
-              href: "#faq-lime-accordion-1"
+              href: "/#faq-lime-accordion-1"
             }
           ]}
           primaryButton={{
             text: "Start Free Pitch",
-            href: "#cases"
+            href: "/#cases"
           }}
           secondaryButton={{
             text: "Contact Us",
-            href: "#contact"
+            href: "/#contact"
           }}
         />
       </header>
@@ -52,20 +57,24 @@ export default function Layout() {
               title: "Platform",
               links: [
                 {
+                  text: "Analyst Dashboard",
+                  href: "/dashboard"
+                },
+                {
                   text: "Case Library",
-                  href: "#cases"
+                  href: "/#cases"
                 },
                 {
                   text: "Learning Path",
-                  href: "#platform"
+                  href: "/#platform"
                 },
                 {
                   text: "Pricing Tiers",
-                  href: "#pricing"
+                  href: "/#pricing"
                 },
                 {
                   text: "Platform Stats",
-                  href: "#work"
+                  href: "/#work"
                 }
               ]
             },
@@ -74,7 +83,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Help Centre",
-                  href: "#faq-lime-accordion-1"
+                  href: "/#faq-lime-accordion-1"
                 },
                 {
                   text: "Contact Support",
@@ -97,6 +106,9 @@ export default function Layout() {
           legal="Privacy policy, Terms of service"
         />
       </footer>
+
+      {/* Floating AI Educational Chatbot rendered on all pages */}
+      <AIChatbotFloating />
     </div>
   );
 }
