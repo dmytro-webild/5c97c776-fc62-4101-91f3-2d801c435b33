@@ -166,23 +166,11 @@ export default function HomePage() {
           items={[
             {
               value: 8,
-              suffix: "+",
               label: "Interactive case studies"
             },
             {
               value: 8,
-              suffix: "+",
               label: "Documented master investors"
-            },
-            {
-              value: 10,
-              suffix: "k+",
-              label: "Active platform learners"
-            },
-            {
-              value: 95,
-              suffix: "%",
-              label: "Learner satisfaction rate"
             }
           ]}
         />
