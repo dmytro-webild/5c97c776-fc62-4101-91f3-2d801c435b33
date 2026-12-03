@@ -27,6 +27,8 @@ export interface InvestmentCase {
   companyBackground: string;
   businessModel: string;
   investmentOpportunity: string;
+  imageSrc: string;
+  imageAlt: string;
   keyFinancials: FinancialMetric[];
   pitchPrompt: string;
   decisionOptions: {
@@ -53,6 +55,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Titan, established in 1984 as a joint venture between the Tata Group and TIDCO, dominated the Indian quartz watch market. In the late 1990s, Titan launched Tanishq, pioneering hallmarked organized jewelry retail in India. However, initial international expansion failures and high working capital debt depressed the share price.",
     businessModel: "Transitioning India's unorganized gold market (98% market share held by local jewellers) to trusted organized retail with standardized purity, transparent pricing, and design-led branding.",
     investmentOpportunity: "In 2002-2003, Titan's stock traded around ₹3 to ₹5 per share (adjusted). The market viewed Tanishq as a cash drain. Jhunjhunwala realized Tanishq had reached cash breakeven and Indian gold buying was at an inflection point toward trusted organized brands.",
+    imageSrc: "photo://titan tanishq luxury jewelry watch showroom india",
+    imageAlt: "Titan Tanishq jewelry and watch store showroom",
     keyFinancials: [
       { label: "Market Capitalisation", value: "₹250 Crore" },
       { label: "Share Price (Adjusted)", value: "₹3.50" },
@@ -105,6 +109,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Founded in 1892, Coca-Cola dominated global non-alcoholic beverage sales. Following the 1987 Black Monday market crash and consumer missteps like 'New Coke' in 1985, Wall Street was skeptical about growth ceilings in North America.",
     businessModel: "High-margin concentrate sales to bottling partners who handle capital-intensive bottling and distribution, allowing Coca-Cola to generate high returns on invested capital (ROIC) with minimal reinvestment.",
     investmentOpportunity: "Coke traded at a P/E of 15x earnings, generating an extraordinary 31% return on equity. Global unit volume was accelerating in Europe, Latin America, and Asia.",
+    imageSrc: "photo://coca cola vintage glass bottles beverage manufacturing",
+    imageAlt: "Classic Coca-Cola glass bottles",
     keyFinancials: [
       { label: "P/E Ratio", value: "15.2x" },
       { label: "Return on Equity (ROE)", value: "31%" },
@@ -157,6 +163,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Founded in 1921 in California, See's Candies was a beloved boxed chocolate maker with intense customer devotion in the western United States.",
     businessModel: "Vertically integrated retail store chain selling premium chocolates, experiencing huge seasonal cash flows around Christmas and Valentine's Day.",
     investmentOpportunity: "The See family offered the company for $30M. See's earned $4.2M pre-tax profit on just $8M of net tangible assets. Munger realized customers would accept price increases every year without switching brands.",
+    imageSrc: "photo://gourmet chocolate box confectionary store sees candies",
+    imageAlt: "Handcrafted gourmet chocolates in a gift box",
     keyFinancials: [
       { label: "Acquisition Price", value: "$25 Million" },
       { label: "Pre-Tax Profit", value: "$4.2 Million" },
@@ -172,7 +180,7 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
       },
       {
         id: "opt-2",
-        label: "Walk Away",
+        label: "Pass Decision",
         description: "Refuse to pay over 1.5x tangible book value per Benjamin Graham principles."
       },
       {
@@ -209,6 +217,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Dunkin' Donuts was a regional New England coffee and donut store chain expanding across North America in the early 1980s.",
     businessModel: "Franchise-led growth model collecting initial franchise fees, ongoing gross sales royalties, and real estate rents with low corporate capital expenditures.",
     investmentOpportunity: "Lynch noticed local stores were packed every day at 6 AM. Store-level economics showed franchisees recovered their initial investment in under 3 years, driving franchisee expansion demand.",
+    imageSrc: "photo://fresh donuts and coffee cup bakery shop morning queue",
+    imageAlt: "Fresh donuts and coffee served at breakfast fast food chain",
     keyFinancials: [
       { label: "P/E Ratio", value: "12x" },
       { label: "Same-Store Sales Growth", value: "+8.5% YoY" },
@@ -261,6 +271,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Northern Pipeline was an oil transport pipeline operator created in the 1911 court-ordered breakup of John D. Rockefeller's Standard Oil trust.",
     businessModel: "Regulated pipeline transit charging fixed barrel fees to transport crude oil across Pennsylvania.",
     investmentOpportunity: "Northern Pipeline stock traded at $65 per share. Deep balance sheet analysis revealed Northern held $95 per share in liquid US Treasuries and railroad bonds tucked away in its balance sheet surplus that management refused to distribute.",
+    imageSrc: "photo://oil transit pipeline industrial energy infrastructure",
+    imageAlt: "Industrial oil transport pipeline infrastructure",
     keyFinancials: [
       { label: "Stock Market Price", value: "$65 / Share" },
       { label: "Liquid Bonds Held", value: "$95 / Share" },
@@ -313,6 +325,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "In 2002, ace investor Radhakishan Damani launched D-Mart's first supermarket in Powai, Mumbai, taking on established conglomerates like Future Group (Big Bazaar).",
     businessModel: "Everyday Low Price (EDLP) model. Owns store premises outright (85%+ stores owned) rather than renting. Pays suppliers in 7-10 days (vs industry 30-60 days) to earn 2-3% cash discounts passed directly to shoppers.",
     investmentOpportunity: "At its 2017 IPO at ₹299/share, D-Mart boasted industry-leading sales per square foot (₹31,000/sq ft) and near-zero net debt.",
+    imageSrc: "photo://modern supermarket grocery store aisles retail store",
+    imageAlt: "Spacious supermarket grocery retail aisles",
     keyFinancials: [
       { label: "IPO Issue Price", value: "₹299" },
       { label: "Sales / Sq Ft", value: "₹31,000 (Highest in India)" },
@@ -365,6 +379,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Atul Auto was a Rajkot-based manufacturer of 3-wheeler commercial auto-rickshaws, competing against giants like Bajaj Auto and Piaggio in rural markets.",
     businessModel: "Low-cost manufacturing of reliable diesel and CNG 3-wheelers for cargo freight and passenger mobility in tier-2 and tier-3 towns.",
     investmentOpportunity: "In 2009, Atul Auto had a market cap of under ₹28 Crore, a debt-free balance sheet, and new leadership expanding distribution across North & East India.",
+    imageSrc: "photo://three wheeler auto rickshaw commercial vehicle manufacturing",
+    imageAlt: "Three-wheeler commercial vehicle auto rickshaw",
     keyFinancials: [
       { label: "Market Capitalisation", value: "₹28 Crore" },
       { label: "P/E Valuation", value: "4.5x" },
@@ -417,6 +433,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Founded in 2009 by Jan Koum and Brian Acton, WhatsApp provided clean, ad-free instant messaging with strict user privacy.",
     businessModel: "Simple $0.99/year subscription model after 1 year free. No advertising, zero marketing spend, operating with just 55 engineers handling hundreds of millions of users.",
     investmentOpportunity: "In 2011, WhatsApp had 20 Million active users growing purely via viral word-of-mouth. The founders refused banner ads and demanded investor non-interference.",
+    imageSrc: "photo://mobile phone instant messaging app smartphone screen",
+    imageAlt: "Smartphone displaying mobile instant messaging app interface",
     keyFinancials: [
       { label: "Active User Base (2011)", value: "20 Million" },
       { label: "Engineering Team Size", value: "55 Engineers" },
