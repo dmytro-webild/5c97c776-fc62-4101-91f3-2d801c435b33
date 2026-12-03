@@ -107,7 +107,8 @@ export default function HomePage() {
                 "1 Free Trial Pitch included upfront",
                 "5 case pitches monthly post-trial",
                 "Full historical decision reveals",
-                "₹1 Lakh virtual wallet"
+                "₹1 Lakh virtual wallet",
+                "No AI Chatbot access"
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/view-from-office-supplies-white-working-table-background_1421-588.jpg",
               imageAlt: "View from above of office supplies on a white working table background.",
@@ -124,6 +125,7 @@ export default function HomePage() {
               period: "per month",
               features: [
                 "15 case pitches monthly post-trial",
+                "Educational AI Assistant access",
                 "Deep investor outcome breakdowns",
                 "₹3 Lakh virtual wallet",
                 "Full educational comparison guides"
@@ -143,6 +145,7 @@ export default function HomePage() {
               period: "per month",
               features: [
                 "Unlimited case pitches monthly post-trial",
+                "Full AI Assistant + Practice Quiz Generator",
                 "Complete investor strategy case files",
                 "₹10 Lakh virtual wallet",
                 "Priority access to new cases"
@@ -180,7 +183,7 @@ export default function HomePage() {
         <FaqLimeAccordion
           label="Support"
           title="Frequently asked questions"
-          description="Clear answers regarding platform mechanics, virtual wallets, free trial pitches, and subscriptions."
+          description="Clear answers regarding platform mechanics, virtual wallets, free trial pitches, AI chatbot access, and subscriptions."
           contactLabel="Need help?"
           contactTitle="Have questions about our interactive investment simulations?"
           contactButton={{
@@ -188,6 +191,10 @@ export default function HomePage() {
             href: "#contact"
           }}
           items={[
+            {
+              title: "How does the AI Educational Chatbot work?",
+              description: "The AI Chatbot explains financial terms (P/E ratio, ROIC, valuation, dilution, cash flow), documented investor strategies (Buffett, Jhunjhunwala, Munger, Lynch), and startup funding principles. Access is managed by subscription level (Starter: locked, Pro: educational access, Elite: full access with practice quizzes)."
+            },
             {
               title: "How does the free trial pitch work?",
               description: "Every new user is allowed to complete 1 full investment pitch for free. You will analyze the company background, business model, and metrics, submit your pitch, and reveal the documented decision of the master investor. Subscription plans are displayed after completing your trial pitch."
@@ -217,7 +224,8 @@ export default function HomePage() {
           items={[
             "1 Free Trial Pitch to test your investment skills",
             "Access to documented master investor decision reveals",
-            "Tailored learning path for your finance career goals"
+            "Tailored learning path for your finance career goals",
+            "AI Educational Chatbot assistance on Pro & Elite tiers"
           ]}
           note="No real capital required"
           topics={[
