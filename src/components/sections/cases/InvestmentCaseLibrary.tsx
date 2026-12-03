@@ -5,6 +5,7 @@ import {
   type InvestmentCase 
 } from "@/data/investmentCases";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import Media from "@/components/kit/Media";
 import { 
   Lock, 
   Unlock, 
@@ -14,7 +15,8 @@ import {
   Award, 
   BookOpen, 
   ShieldCheck, 
-  ChevronRight
+  ChevronRight,
+  Scale
 } from "lucide-react";
 
 type CategoryFilter = "All" | "Indian Equities" | "Global Equities" | "Venture Capital" | "Deep Value";
@@ -101,6 +103,8 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
     }, 100);
   };
 
+  const chosenOption = selectedCase?.decisionOptions.find(o => o.id === selectedOptionId);
+
   return (
     <section id="case-library" className={`relative z-[1] py-[var(--section-space)] text-foreground ${className ?? ""}`}>
       <div className="mx-auto w-[var(--container)]">
@@ -117,6 +121,10 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
             className="mt-4 text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
           />
 
+          <p className="mt-3 font-mono text-sm uppercase tracking-wider text-accent font-semibold">
+            Make Your Decision. Then Discover What the Great Investors Did.
+          </p>
+
           <p className="mt-4 text-balance text-[length:var(--text-body)] text-muted-foreground">
             Analyze authentic, historical investment opportunities faced by legend investors like Rakesh Jhunjhunwala, Warren Buffett, Charlie Munger, Peter Lynch, Benjamin Graham, Radhakishan Damani, Vijay Kedia, and Sequoia Capital.
           </p>
@@ -127,7 +135,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
               <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400">
                 <Sparkles className="size-4 animate-pulse text-emerald-400" />
                 <span>Free Trial Pitch Available (1/1)</span>
-                <span className="text-xs text-emerald-300/80">• Complete 1 pitch for free before subscription</span>
+                <span className="text-xs text-emerald-300/80">• Select any case for your free trial pitch</span>
               </div>
             ) : (
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -146,7 +154,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                   className="btn-primary min-h-[2.5rem] px-4 text-xs tracking-wider"
                 >
                   <p className="btn-label flex items-center gap-1.5">
-                    <Lock className="size-3.5" /> Unlock Full Library & Plans
+                    <Lock className="size-3.5" /> View Subscription Plans
                   </p>
                 </button>
               </div>
@@ -171,7 +179,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
           ))}
         </div>
 
-        {/* Case Grid (Modular Rack style inspired by genref-1) */}
+        {/* Case Grid */}
         <div className="mt-8 grid gap-[var(--gap)] sm:grid-cols-2 lg:grid-cols-4">
           {filteredCases.map((caseItem, idx) => {
             const isTrialCase = activeTrialCaseId === caseItem.id;
@@ -185,19 +193,31 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
                 className={`kit-card group relative flex flex-col justify-between overflow-hidden p-5 transition-all duration-300 hover:border-accent/50 ${
-                  isLocked ? "opacity-80" : ""
+                  isLocked ? "opacity-85" : ""
                 }`}
               >
-                {/* Header tag */}
                 <div>
+                  {/* Case Thumbnail Image */}
+                  <div className="relative mb-3 aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/40">
+                    <Media
+                      src={caseItem.imageSrc}
+                      alt={caseItem.imageAlt}
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 font-mono text-[10px] text-accent uppercase tracking-wider">
+                      {caseItem.year}
+                    </span>
+                  </div>
+
                   <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
                     <span className="rounded bg-muted px-2 py-0.5 text-[10px] uppercase tracking-wider">
                       {caseItem.category}
                     </span>
-                    <span className="text-[10px] text-accent/90">{caseItem.year}</span>
+                    <span className="text-[10px] text-muted-foreground">{caseItem.tag}</span>
                   </div>
 
-                  <h3 className="mt-3 text-base font-semibold leading-snug tracking-tight group-hover:text-accent transition-colors">
+                  <h3 className="mt-2.5 text-base font-semibold leading-snug tracking-tight group-hover:text-accent transition-colors">
                     {caseItem.title}
                   </h3>
 
@@ -206,13 +226,13 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                     <span>{caseItem.investor}</span>
                   </div>
 
-                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground line-clamp-3">
+                  <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground line-clamp-3">
                     {caseItem.summary}
                   </p>
                 </div>
 
                 {/* Footer action button */}
-                <div className="mt-6 border-t border-border/40 pt-4">
+                <div className="mt-5 border-t border-border/40 pt-4">
                   {isLocked ? (
                     <button
                       onClick={() => handleSelectCase(caseItem)}
@@ -248,14 +268,14 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
           })}
         </div>
 
-        {/* Selected Case Dossier & Pitch Terminal Modal / Panel */}
+        {/* Selected Case Dossier & Pitch Terminal Modal */}
         <AnimatePresence>
           {selectedCase && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm overflow-y-auto"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md overflow-y-auto"
             >
               <motion.div
                 initial={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -281,26 +301,40 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                     Decision Year: <strong className="text-foreground">{selectedCase.year}</strong>
                   </span>
                   <span className="font-mono text-xs text-muted-foreground">
-                    Investor: <strong className="text-foreground">{selectedCase.investor}</strong> ({selectedCase.investorRole})
+                    Documented Investor: <strong className="text-foreground">{selectedCase.investor}</strong> ({selectedCase.investorRole})
                   </span>
                 </div>
 
-                <h2 className="mt-4 text-xl font-bold tracking-tight md:text-2xl text-foreground">
-                  {selectedCase.title}
-                </h2>
+                <div className="mt-4 flex flex-col md:flex-row gap-6 items-start">
+                  <div className="w-full md:w-1/3 aspect-[16/10] overflow-hidden rounded-xl border border-border/60 shrink-0">
+                    <Media
+                      src={selectedCase.imageSrc}
+                      alt={selectedCase.imageAlt}
+                      className="size-full object-cover"
+                    />
+                  </div>
 
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Company: <strong className="text-foreground">{selectedCase.company}</strong> | Sector: <strong className="text-foreground">{selectedCase.sector}</strong>
-                </p>
+                  <div className="w-full md:w-2/3">
+                    <h2 className="text-xl font-bold tracking-tight md:text-2xl text-foreground">
+                      {selectedCase.title}
+                    </h2>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Company: <strong className="text-foreground">{selectedCase.company}</strong> | Sector: <strong className="text-foreground">{selectedCase.sector}</strong>
+                    </p>
+                    <div className="mt-3 rounded-lg border border-accent/30 bg-accent/10 p-3 font-mono text-xs text-accent font-semibold">
+                      Make Your Decision. Then Discover What the Great Investors Did.
+                    </div>
+                  </div>
+                </div>
 
-                {/* Dossier Workstation Grid */}
+                {/* Dossier Workstation Grid: Pre-Decision Data Only */}
                 <div className="mt-6 grid gap-6 md:grid-cols-2">
                   
-                  {/* Left Column: Company Background & Business Model */}
+                  {/* Left Column: Pre-Decision Business Situation */}
                   <div className="space-y-4 rounded-xl border border-border/60 bg-background/50 p-4">
                     <div>
                       <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-                        <BookOpen className="size-4" /> Company Background
+                        <BookOpen className="size-4" /> Historical Business Context
                       </h4>
                       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                         {selectedCase.companyBackground}
@@ -318,7 +352,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
 
                     <div className="border-t border-border/40 pt-3">
                       <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-                        <Award className="size-4" /> The Opportunity
+                        <Award className="size-4" /> Pre-Decision Opportunity
                       </h4>
                       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                         {selectedCase.investmentOpportunity}
@@ -326,11 +360,11 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                     </div>
                   </div>
 
-                  {/* Right Column: Key Metrics & Investment Pitch Simulator Form */}
+                  {/* Right Column: Key Financial Metrics & Investment Pitch Simulator Form */}
                   <div className="space-y-4 rounded-xl border border-border/60 bg-background/50 p-4">
                     <div>
                       <h4 className="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-                        Key Financial Metrics at Decision Time
+                        Financial Metrics Available at Decision Time
                       </h4>
                       <div className="mt-3 grid grid-cols-2 gap-2">
                         {selectedCase.keyFinancials.map((m, i) => (
@@ -381,7 +415,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
 
                         <div>
                           <div className="flex items-center justify-between font-mono text-xs text-muted-foreground">
-                            <span>Portfolio Position Allocation</span>
+                            <span>How much virtual capital would you invest? (% of portfolio)</span>
                             <span className="font-bold text-accent">{positionAllocation}%</span>
                           </div>
                           <input
@@ -397,13 +431,13 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
 
                         <div>
                           <label className="block font-mono text-xs uppercase text-muted-foreground mb-1">
-                            Your Pitch Rationale (Optional Notes)
+                            Why? (Your Investment Rationale & Strategy)
                           </label>
                           <textarea
                             rows={2}
                             value={pitchRationale}
                             onChange={(e) => setPitchRationale(e.target.value)}
-                            placeholder="Explain your key catalyst, risk mitigation, or valuation margin..."
+                            placeholder="Explain why you chose this path, key catalyst, or margin of safety..."
                             className="w-full rounded-lg border border-border/60 bg-card p-2.5 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:outline-none"
                           />
                         </div>
@@ -413,7 +447,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                           className="btn-primary min-h-[3rem] w-full tracking-wider text-xs uppercase"
                         >
                           <p className="btn-label flex items-center justify-center gap-2">
-                            <Sparkles className="size-4" /> Submit Pitch & Reveal Decision
+                            <Sparkles className="size-4" /> Submit Decision & Discover What Investors Did
                           </p>
                         </button>
                       </form>
@@ -422,10 +456,13 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-300">
                           <div className="flex items-center gap-2 font-semibold text-xs">
                             <CheckCircle2 className="size-4 text-emerald-400" />
-                            <span>Your Pitch Submitted Successfully!</span>
+                            <span>Your Investment Decision Submitted</span>
                           </div>
                           <p className="mt-1 text-xs text-emerald-300/90">
-                            You allocated <strong>{positionAllocation}%</strong> of portfolio capital to this case. Scroll down to see what the master investor actually did.
+                            Decision: <strong>{chosenOption?.label ?? "Selected Option"}</strong> | Position Allocation: <strong>{positionAllocation}%</strong>
+                          </p>
+                          <p className="mt-2 font-mono text-[11px] text-emerald-400 uppercase tracking-wider">
+                            Scroll down to reveal the documented historical investor decision!
                           </p>
                         </div>
                       </div>
@@ -445,11 +482,46 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                         Learn What the Big Investors Did When They Faced This Decision
                       </h3>
 
+                      <p className="mt-2 font-mono text-xs text-muted-foreground uppercase tracking-wider">
+                        Make Your Decision. Then Discover What the Great Investors Did.
+                      </p>
+
+                      {/* Educational Comparison Card */}
+                      <div className="mt-6 rounded-xl border border-accent/40 bg-card p-5">
+                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent font-bold">
+                          <Scale className="size-4 text-accent" /> Educational Decision Comparison
+                        </div>
+                        <div className="mt-3 grid gap-4 md:grid-cols-2 text-xs">
+                          <div className="rounded-lg border border-border/60 bg-muted/40 p-3.5">
+                            <span className="block font-mono text-[10px] uppercase text-muted-foreground font-semibold">
+                              Your Submitted Decision
+                            </span>
+                            <span className="block mt-1 font-semibold text-foreground text-sm">
+                              {chosenOption?.label} ({positionAllocation}% Allocation)
+                            </span>
+                            {pitchRationale && (
+                              <p className="mt-2 text-[11px] text-muted-foreground italic">
+                                "{pitchRationale}"
+                              </p>
+                            )}
+                          </div>
+
+                          <div className="rounded-lg border border-accent/40 bg-accent/10 p-3.5">
+                            <span className="block font-mono text-[10px] uppercase text-accent font-semibold">
+                              Historical Investor Action ({selectedCase.documentedDecision.investor})
+                            </span>
+                            <span className="block mt-1 font-semibold text-foreground text-sm">
+                              {selectedCase.documentedDecision.investorAction}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
                       <div className="mt-6 grid gap-6 md:grid-cols-2">
-                        {/* Investor Action */}
+                        {/* Investor Action Detailed */}
                         <div className="rounded-xl border border-border/60 bg-card p-5">
                           <span className="block font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-                            Actual Investor Action ({selectedCase.documentedDecision.investor})
+                            Documented Investor Strategy ({selectedCase.documentedDecision.investor})
                           </span>
                           <p className="mt-3 text-xs leading-relaxed text-foreground/90 font-medium">
                             {selectedCase.documentedDecision.investorAction}
@@ -459,21 +531,21 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                         {/* Company Outcome */}
                         <div className="rounded-xl border border-border/60 bg-card p-5">
                           <span className="block font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold">
-                            Company Outcome & Performance
+                            Company Outcome & Historical Performance
                           </span>
                           <p className="mt-3 text-xs leading-relaxed text-foreground/90 font-medium">
                             {selectedCase.documentedDecision.companyOutcome}
                           </p>
                           <div className="mt-3 rounded bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-xs font-mono font-bold text-emerald-400">
-                            {selectedCase.documentedDecision.returnSummary}
+                            Historical Outcome: {selectedCase.documentedDecision.returnSummary}
                           </div>
                         </div>
                       </div>
 
-                      {/* Key Investor Lessons */}
+                      {/* Educational Takeaways & Lessons */}
                       <div className="mt-6 rounded-xl border border-border/60 bg-card p-5">
                         <span className="block font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-                          Key Lessons from {selectedCase.documentedDecision.investor}
+                          Key Educational Lessons from {selectedCase.documentedDecision.investor}
                         </span>
                         <ul className="mt-3 space-y-2">
                           {selectedCase.documentedDecision.lessons.map((lesson, lIdx) => (
@@ -492,7 +564,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                             Free Trial Pitch Completed!
                           </h5>
                           <p className="text-xs text-amber-200/80">
-                            Subscribe to unlock all 25+ real-world documented master investor cases.
+                            Explore our subscription plans (Starter ₹299, Pro ₹699, Elite ₹1,099) for post-trial access to all 25+ documented cases.
                           </p>
                         </div>
                         <button
@@ -517,14 +589,14 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
           )}
         </AnimatePresence>
 
-        {/* Modal for Subscription Wall when selecting a locked case */}
+        {/* Modal for Subscription Wall when selecting a locked case after trial */}
         <AnimatePresence>
           {showSubWallModal && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
             >
               <motion.div
                 initial={{ scale: 0.9, opacity: 0 }}
@@ -541,7 +613,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                 </h3>
 
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Every new user receives 1 free trial pitch. You have completed your free trial pitch! Upgrade your account to get unlimited access to all documented investment cases and investor decision reveals.
+                  You have completed your 1 free trial pitch! Upgrade your account with our subscription plans (Starter ₹299, Pro ₹699, or Elite ₹1,099) for full post-trial access to all documented cases and investor decision reveals.
                 </p>
 
                 <div className="mt-6 flex flex-col gap-2">
@@ -556,7 +628,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                     }}
                     className="btn-primary min-h-[2.75rem] w-full text-xs uppercase tracking-wider"
                   >
-                    <p className="btn-label">View Subscription Plans</p>
+                    <p className="btn-label">View Subscription Plans (₹299/mo)</p>
                   </button>
 
                   <button

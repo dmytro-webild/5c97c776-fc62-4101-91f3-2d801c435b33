@@ -1,4 +1,3 @@
-import { useState } from "react";
 import HeroParticleTruck from "@/components/sections/hero/HeroParticleTruck";
 import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
 import PricingTierCards from "@/components/sections/pricing/PricingTierCards";
@@ -10,25 +9,11 @@ import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 
 export default function HomePage() {
-  const [hasCompletedTrial, setHasCompletedTrial] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("investor_lab_trial_done") === "true";
-    }
-    return false;
-  });
-
   const scrollToPricing = () => {
-    setHasCompletedTrial(true);
-    setTimeout(() => {
-      const el = document.getElementById("pricing");
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }, 50);
-  };
-
-  const handleTrialCompleted = () => {
-    setHasCompletedTrial(true);
+    const el = document.getElementById("pricing");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -62,7 +47,6 @@ export default function HomePage() {
       <div id="cases" data-webild-section="InvestmentCaseLibrary" data-webild-section-id="InvestmentCaseLibrary-1" data-section="cases">
         <InvestmentCaseLibrary
           onRequireSubscription={scrollToPricing}
-          onTrialCompleted={handleTrialCompleted}
         />
       </div>
 
@@ -109,72 +93,70 @@ export default function HomePage() {
         />
       </div>
 
-      {hasCompletedTrial && (
-        <div id="pricing" data-webild-section="PricingTierCards" data-webild-section-id="PricingTierCards-1" data-section="pricing" data-gallery>
-          <PricingTierCards
-            title="Subscription plans unlock the full 25+ Case Library"
-            items={[
-              {
-                label: "Starter",
-                title: "Starter Practice",
-                description: "Build core fundamentals with foundational simulation scenarios and historical investor reveals after your free trial.",
-                price: "₹299",
-                period: "per month",
-                features: [
-                  "1 Free Trial Pitch included",
-                  "5 case pitches monthly",
-                  "Full historical decision reveals",
-                  "₹1 Lakh virtual wallet"
-                ],
-                imageSrc: "https://img.b2bpic.net/free-photo/view-from-office-supplies-white-working-table-background_1421-588.jpg",
-                imageAlt: "View from above of office supplies on a white working table background.",
-                cta: {
-                  text: "Select Starter",
-                  href: "#contact"
-                }
-              },
-              {
-                label: "Pro",
-                title: "Pro Analyst",
-                description: "Expand your analysis capabilities with expanded case library options and deep investor outcome breakdowns.",
-                price: "₹699",
-                period: "per month",
-                features: [
-                  "15 case pitches monthly",
-                  "Deep investor outcome breakdowns",
-                  "₹3 Lakh virtual wallet",
-                  "Full dashboard access"
-                ],
-                imageSrc: "https://img.b2bpic.net/free-photo/top-view-desk-concept-with-clipboard_23-2148236839.jpg",
-                imageAlt: "Top view desk concept with a clipboard",
-                cta: {
-                  text: "Select Pro",
-                  href: "#contact"
-                }
-              },
-              {
-                label: "Elite",
-                title: "Elite Investor",
-                description: "Master high-stakes capital allocation with unlimited documented case library access and strategy files.",
-                price: "₹1,099",
-                period: "per month",
-                features: [
-                  "Unlimited case pitches monthly",
-                  "Complete investor strategy case files",
-                  "₹10 Lakh virtual wallet",
-                  "Priority access to new cases"
-                ],
-                imageSrc: "https://img.b2bpic.net/free-photo/public-examination-preparation-concept_23-2149369904.jpg",
-                imageAlt: "Public examination preparation concept",
-                cta: {
-                  text: "Select Elite",
-                  href: "#contact"
-                }
+      <div id="pricing" data-webild-section="PricingTierCards" data-webild-section-id="PricingTierCards-1" data-section="pricing" data-gallery>
+        <PricingTierCards
+          title="Subscription plans for post-trial access (Starter ₹299, Pro ₹699, Elite ₹1,099)"
+          items={[
+            {
+              label: "Starter",
+              title: "Starter Practice",
+              description: "Build core fundamentals with foundational simulation scenarios and historical investor reveals after your free trial.",
+              price: "₹299",
+              period: "per month",
+              features: [
+                "1 Free Trial Pitch included upfront",
+                "5 case pitches monthly post-trial",
+                "Full historical decision reveals",
+                "₹1 Lakh virtual wallet"
+              ],
+              imageSrc: "https://img.b2bpic.net/free-photo/view-from-office-supplies-white-working-table-background_1421-588.jpg",
+              imageAlt: "View from above of office supplies on a white working table background.",
+              cta: {
+                text: "Select Starter",
+                href: "#contact"
               }
-            ]}
-          />
-        </div>
-      )}
+            },
+            {
+              label: "Pro",
+              title: "Pro Analyst",
+              description: "Expand your analysis capabilities with expanded case library options and deep investor outcome breakdowns.",
+              price: "₹699",
+              period: "per month",
+              features: [
+                "15 case pitches monthly post-trial",
+                "Deep investor outcome breakdowns",
+                "₹3 Lakh virtual wallet",
+                "Full educational comparison guides"
+              ],
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-desk-concept-with-clipboard_23-2148236839.jpg",
+              imageAlt: "Top view desk concept with a clipboard",
+              cta: {
+                text: "Select Pro",
+                href: "#contact"
+              }
+            },
+            {
+              label: "Elite",
+              title: "Elite Investor",
+              description: "Master high-stakes capital allocation with unlimited documented case library access and strategy files.",
+              price: "₹1,099",
+              period: "per month",
+              features: [
+                "Unlimited case pitches monthly post-trial",
+                "Complete investor strategy case files",
+                "₹10 Lakh virtual wallet",
+                "Priority access to new cases"
+              ],
+              imageSrc: "https://img.b2bpic.net/free-photo/public-examination-preparation-concept_23-2149369904.jpg",
+              imageAlt: "Public examination preparation concept",
+              cta: {
+                text: "Select Elite",
+                href: "#contact"
+              }
+            }
+          ]}
+        />
+      </div>
 
       <div id="work" data-webild-section="GalleryParticleYard" data-webild-section-id="GalleryParticleYard-1" data-section="work">
         <GalleryParticleYard
