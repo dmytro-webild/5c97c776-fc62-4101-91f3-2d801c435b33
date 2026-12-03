@@ -10,7 +10,11 @@ export default function Layout() {
           brand="Investor Lab"
           navItems={[
             {
-              name: "Platform",
+              name: "Case Library",
+              href: "#cases"
+            },
+            {
+              name: "Learning Path",
               href: "#platform"
             },
             {
@@ -27,8 +31,8 @@ export default function Layout() {
             }
           ]}
           primaryButton={{
-            text: "Start Learning",
-            href: "#pricing"
+            text: "Start Free Pitch",
+            href: "#cases"
           }}
           secondaryButton={{
             text: "Contact Us",
@@ -42,11 +46,15 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterNotchReveal
           brand="Investor Lab"
-          note="Master business evaluation and interactive capital decision-making through elite financial simulation."
+          note="Master business evaluation and interactive capital decision-making through documented real-world case simulations."
           columns={[
             {
               title: "Platform",
               links: [
+                {
+                  text: "Case Library",
+                  href: "#cases"
+                },
                 {
                   text: "Learning Path",
                   href: "#platform"
