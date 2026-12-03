@@ -5,7 +5,7 @@ import AIChatbotFloating from "@/components/chatbot/AIChatbotFloating";
 
 export default function Layout() {
   const location = useLocation();
-  const isHomePage = location.pathname === "/";
+  const isHomePage = location.pathname === "/" || location.pathname === "/index.html";
 
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="lime" data-card="filled" data-pattern="grid">

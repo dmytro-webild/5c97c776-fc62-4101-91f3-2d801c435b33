@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   INVESTMENT_CASES, 
@@ -275,7 +276,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md overflow-y-auto"
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md overflow-y-auto"
             >
               <motion.div
                 initial={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -283,14 +284,24 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                 exit={{ scale: 0.95, opacity: 0, y: 20 }}
                 className="relative my-8 w-full max-w-4xl rounded-2xl border border-border bg-card p-6 md:p-8 shadow-2xl"
               >
-                {/* Close Button */}
-                <button
-                  onClick={() => setSelectedCase(null)}
-                  className="absolute right-4 top-4 rounded-full border border-border bg-muted/50 p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-                  aria-label="Close Case Modal"
-                >
-                  ✕
-                </button>
+                {/* Top Action Buttons */}
+                <div className="absolute right-4 top-4 flex items-center gap-2">
+                  <Link
+                    to={`/case/${selectedCase.id}`}
+                    onClick={() => setSelectedCase(null)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent hover:bg-accent hover:text-background transition-colors"
+                  >
+                    <span>Full Case Page</span>
+                    <ChevronRight className="size-3" />
+                  </Link>
+                  <button
+                    onClick={() => setSelectedCase(null)}
+                    className="rounded-full border border-border bg-muted/50 p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
+                    aria-label="Close Case Modal"
+                  >
+                    ✕
+                  </button>
+                </div>
 
                 {/* Case Terminal Header */}
                 <div className="flex flex-wrap items-center gap-3 border-b border-border/60 pb-4">
