@@ -564,7 +564,7 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                             Free Trial Pitch Completed!
                           </h5>
                           <p className="text-xs text-amber-200/80">
-                            Explore our subscription plans (Starter ₹299, Pro ₹699, Elite ₹1,099) for post-trial access to all 25+ documented cases.
+                            Explore our subscription plans (Starter ₹299, Pro ₹699, Elite ₹1,099) for post-trial access to all 8 interactive cases.
                           </p>
                         </div>
                         <button
