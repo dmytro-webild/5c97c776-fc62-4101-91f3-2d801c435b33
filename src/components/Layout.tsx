@@ -1,50 +1,55 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import NavbarGlassPlate from "@/components/navbars/NavbarGlassPlate";
 import FooterNotchReveal from "@/components/sections/footer/FooterNotchReveal";
 import AIChatbotFloating from "@/components/chatbot/AIChatbotFloating";
 
 export default function Layout() {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="lime" data-card="filled" data-pattern="grid">
-      <header data-webild-section="Header">
-        <NavbarGlassPlate
-          brand="Investor Lab"
-          navItems={[
-            {
-              name: "Dashboard",
-              href: "/dashboard"
-            },
-            {
-              name: "Case Library",
+      {isHomePage && (
+        <header data-webild-section="Header">
+          <NavbarGlassPlate
+            brand="Investor Lab"
+            navItems={[
+              {
+                name: "Dashboard",
+                href: "/dashboard"
+              },
+              {
+                name: "Case Library",
+                href: "/#cases"
+              },
+              {
+                name: "Learning Path",
+                href: "/#platform"
+              },
+              {
+                name: "Pricing",
+                href: "/#pricing"
+              },
+              {
+                name: "Track Record",
+                href: "/#work"
+              },
+              {
+                name: "FAQ",
+                href: "/#faq-lime-accordion-1"
+              }
+            ]}
+            primaryButton={{
+              text: "Start Free Pitch",
               href: "/#cases"
-            },
-            {
-              name: "Learning Path",
-              href: "/#platform"
-            },
-            {
-              name: "Pricing",
-              href: "/#pricing"
-            },
-            {
-              name: "Track Record",
-              href: "/#work"
-            },
-            {
-              name: "FAQ",
-              href: "/#faq-lime-accordion-1"
-            }
-          ]}
-          primaryButton={{
-            text: "Start Free Pitch",
-            href: "/#cases"
-          }}
-          secondaryButton={{
-            text: "Contact Us",
-            href: "/#contact"
-          }}
-        />
-      </header>
+            }}
+            secondaryButton={{
+              text: "Contact Us",
+              href: "/#contact"
+            }}
+          />
+        </header>
+      )}
       <main className="flex-grow" data-button="lime" data-card="filled" data-pattern="grid">
         <Outlet />
       </main>
