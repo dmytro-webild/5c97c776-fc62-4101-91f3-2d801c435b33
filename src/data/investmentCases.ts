@@ -271,8 +271,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Northern Pipeline was an oil transport pipeline operator created in the 1911 court-ordered breakup of John D. Rockefeller's Standard Oil trust.",
     businessModel: "Regulated pipeline transit charging fixed barrel fees to transport crude oil across Pennsylvania.",
     investmentOpportunity: "Northern Pipeline stock traded at $65 per share. Deep balance sheet analysis revealed Northern held $95 per share in liquid US Treasuries and railroad bonds tucked away in its balance sheet surplus that management refused to distribute.",
-    imageSrc: "https://images.pexels.com/photos/23878948/pexels-photo-23878948.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=23878948",
-    imageAlt: "Industrial oil transport pipeline infrastructure",
+    imageSrc: "https://img.b2bpic.net/free-photo/portrait-oilfield-worker-standing-by-gas-pipe-construction-site_342744-364.jpg",
+    imageAlt: "Portrait of an oilfield worker standing by gas pipe at construction site",
     keyFinancials: [
       { label: "Stock Market Price", value: "$65 / Share" },
       { label: "Liquid Bonds Held", value: "$95 / Share" },
@@ -433,8 +433,8 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Founded in 2009 by Jan Koum and Brian Acton, WhatsApp provided clean, ad-free instant messaging with strict user privacy.",
     businessModel: "Simple $0.99/year subscription model after 1 year free. No advertising, zero marketing spend, operating with just 55 engineers handling hundreds of millions of users.",
     investmentOpportunity: "In 2011, WhatsApp had 20 Million active users growing purely via viral word-of-mouth. The founders refused banner ads and demanded investor non-interference.",
-    imageSrc: "https://images.pexels.com/photos/267392/pexels-photo-267392.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=267392",
-    imageAlt: "Pleased satisfied attractive stylish girl in yellow tshirt showing mobile phone display smartphone application make thum",
+    imageSrc: "https://img.b2bpic.net/free-photo/closeup-portrait-silly-beautiful-blond-european-woman-yellow-hoodie-smiling-mobile-phone-displ_1258-115978.jpg",
+    imageAlt: "Closeup portrait silly beautiful blond european woman in yellow hoodie smiling at mobile phone displ",
     keyFinancials: [
       { label: "Active User Base (2011)", value: "20 Million" },
       { label: "Engineering Team Size", value: "55 Engineers" },
