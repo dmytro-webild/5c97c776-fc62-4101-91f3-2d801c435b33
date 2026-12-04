@@ -109,7 +109,7 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     companyBackground: "Founded in 1892, Coca-Cola dominated global non-alcoholic beverage sales. Following the 1987 Black Monday market crash and consumer missteps like 'New Coke' in 1985, Wall Street was skeptical about growth ceilings in North America.",
     businessModel: "High-margin concentrate sales to bottling partners who handle capital-intensive bottling and distribution, allowing Coca-Cola to generate high returns on invested capital (ROIC) with minimal reinvestment.",
     investmentOpportunity: "Coke traded at a P/E of 15x earnings, generating an extraordinary 31% return on equity. Global unit volume was accelerating in Europe, Latin America, and Asia.",
-    imageSrc: "photo://coca cola vintage glass bottles beverage manufacturing",
+    imageSrc: "https://images.pexels.com/photos/10764538/pexels-photo-10764538.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&id=10764538",
     imageAlt: "Classic Coca-Cola glass bottles",
     keyFinancials: [
       { label: "P/E Ratio", value: "15.2x" },
