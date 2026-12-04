@@ -12,12 +12,13 @@ import {
   Unlock, 
   Sparkles, 
   CheckCircle2, 
-  TrendingUp, 
   Award, 
   BookOpen, 
   ShieldCheck, 
   ChevronRight,
-  Scale
+  Scale,
+  Layers,
+  Target
 } from "lucide-react";
 
 type CategoryFilter = "All" | "Indian Equities" | "Global Equities" | "Venture Capital" | "Deep Value";
@@ -338,10 +339,10 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                   </div>
                 </div>
 
-                {/* Dossier Workstation Grid: Pre-Decision Data Only */}
+                {/* Dossier Workstation Grid */}
                 <div className="mt-6 grid gap-6 md:grid-cols-2">
                   
-                  {/* Left Column: Pre-Decision Business Situation */}
+                  {/* Left Column: Business Context & Deep Dive */}
                   <div className="space-y-4 rounded-xl border border-border/60 bg-background/50 p-4">
                     <div>
                       <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-semibold">
@@ -352,11 +353,31 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                       </p>
                     </div>
 
-                    <div className="border-t border-border/40 pt-3">
-                      <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-semibold">
-                        <TrendingUp className="size-4" /> Business Model
-                      </h4>
-                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    {/* Prominent Deep Dive Section with Image */}
+                    <div className="border-t border-border/40 pt-4 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-bold">
+                          <Layers className="size-4" /> Deep Dive: Moat & Economics
+                        </h4>
+                        <span className="font-mono text-[9px] uppercase bg-accent/20 text-accent px-2 py-0.5 rounded border border-accent/30 font-semibold">
+                          Prominent Image
+                        </span>
+                      </div>
+
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border/60 shadow-sm">
+                        <Media
+                          src={selectedCase.deepDiveImageSrc}
+                          alt={selectedCase.deepDiveImageAlt}
+                          className="size-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-2.5">
+                          <span className="font-mono text-[10px] text-white/90 bg-black/60 px-2 py-0.5 rounded font-medium">
+                            {selectedCase.deepDiveImageAlt}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="text-xs leading-relaxed text-muted-foreground">
                         {selectedCase.businessModel}
                       </p>
                     </div>
@@ -371,8 +392,37 @@ export default function InvestmentCaseLibrary({ onRequireSubscription, onTrialCo
                     </div>
                   </div>
 
-                  {/* Right Column: Key Financial Metrics & Investment Pitch Simulator Form */}
+                  {/* Right Column: Prominent Documented Strategy & Pitch Terminal */}
                   <div className="space-y-4 rounded-xl border border-border/60 bg-background/50 p-4">
+                    {/* Prominent Strategy Section with Image */}
+                    <div className="space-y-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
+                      <div className="flex items-center justify-between">
+                        <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-400 font-bold">
+                          <Target className="size-4" /> Strategy Breakdown ({selectedCase.investor})
+                        </h4>
+                        <span className="font-mono text-[9px] uppercase bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30 font-semibold">
+                          Prominent Image
+                        </span>
+                      </div>
+
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border/60 shadow-sm">
+                        <Media
+                          src={selectedCase.strategyImageSrc}
+                          alt={selectedCase.strategyImageAlt}
+                          className="size-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-2.5">
+                          <span className="font-mono text-[10px] text-emerald-300 bg-black/60 px-2 py-0.5 rounded font-medium">
+                            {selectedCase.strategyImageAlt}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="text-xs leading-relaxed text-foreground/90 font-medium">
+                        {selectedCase.documentedDecision.investorAction}
+                      </p>
+                    </div>
+
                     <div>
                       <h4 className="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
                         Financial Metrics Available at Decision Time

@@ -112,20 +112,19 @@ const FeaturesExpandCards = ({ label, title, description, items, ariaLabel, clas
                 >
                   {card.imageSrc && (
                     <div
-                      aria-hidden="true"
-                      className={cn("absolute inset-0 -z-10 transition-opacity duration-700 ease-out", open ? "opacity-100" : "opacity-0")}
+                      className={cn("absolute inset-0 -z-10 transition-opacity duration-700 ease-out", open ? "opacity-100" : "opacity-80")}
                     >
                       <Media
                         src={card.imageSrc}
-                        alt=""
+                        alt={card.imageAlt ?? card.title}
                         loading="lazy"
                         decoding="async"
                         className={cn(
                           "size-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.19,1,0.22,1)]",
-                          open ? "scale-100" : "scale-110",
+                          open ? "scale-100" : "scale-105",
                         )}
                       />
-                      <div className="absolute inset-0 bg-[linear-gradient(180deg,black_0%,color-mix(in_srgb,black_55%,transparent)_42%,color-mix(in_srgb,black_15%,transparent)_70%,color-mix(in_srgb,black_60%,transparent)_100%)]" />
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.4)_0%,rgba(0,0,0,0.65)_50%,rgba(0,0,0,0.85)_100%)]" />
                     </div>
                   )}
 

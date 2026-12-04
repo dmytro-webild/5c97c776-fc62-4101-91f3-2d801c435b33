@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { INVESTMENT_CASES, type InvestmentCase } from "@/data/investmentCases";
+import Media from "@/components/kit/Media";
 import { 
   ArrowLeft, 
   Sparkles, 
   CheckCircle2, 
   BarChart3, 
   Building2, 
-  Briefcase, 
   Award, 
   Bot, 
   BookOpen, 
   ChevronRight,
-  TrendingUp
+  TrendingUp,
+  Layers,
+  Target
 } from "lucide-react";
 
 export default function CaseStudyPage() {
@@ -89,7 +91,7 @@ export default function CaseStudyPage() {
 
       {/* Main Dossier Grid */}
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column: Dossier Details & Financials (7 cols) */}
+        {/* Left Column: Dossier Details, Financials, Deep Dive & Strategy (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Header Title Card */}
           <div className="rounded-[var(--radius-card)] border border-border bg-card p-6 md:p-8">
@@ -116,9 +118,9 @@ export default function CaseStudyPage() {
             </div>
           </div>
 
-          {/* Case Image Hero Banner */}
+          {/* Case Hero Banner */}
           <div className="relative rounded-[var(--radius-card)] overflow-hidden border border-border bg-muted aspect-[16/9]">
-            <img 
+            <Media 
               src={currentCase.imageSrc} 
               alt={currentCase.imageAlt}
               className="w-full h-full object-cover"
@@ -149,22 +151,95 @@ export default function CaseStudyPage() {
 
             <div className="border-t border-border pt-6">
               <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">
-                <Briefcase className="size-4" />
-                <span>2. Business Model & Economics</span>
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {currentCase.businessModel}
-              </p>
-            </div>
-
-            <div className="border-t border-border pt-6">
-              <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">
                 <TrendingUp className="size-4" />
-                <span>3. The Investment Opportunity</span>
+                <span>2. The Investment Opportunity</span>
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {currentCase.investmentOpportunity}
               </p>
+            </div>
+          </div>
+
+          {/* Prominent Deep Dive Section (Displayed by Default without Tapping) */}
+          <div className="rounded-[var(--radius-card)] border border-accent/40 bg-card p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-bold">
+                <Layers className="size-4" />
+                <span>Deep Dive: Moat & Business Economics</span>
+              </h3>
+              <span className="font-mono text-[10px] uppercase bg-accent/20 text-accent px-2.5 py-0.5 rounded-full border border-accent/30 font-semibold">
+                Prominent Analysis
+              </span>
+            </div>
+
+            {/* Prominent Deep Dive Image */}
+            <div className="relative rounded-xl overflow-hidden border border-border aspect-[16/9] shadow-md">
+              <Media 
+                src={currentCase.deepDiveImageSrc} 
+                alt={currentCase.deepDiveImageAlt}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
+                <span className="font-mono text-xs text-white/90 bg-black/60 px-3 py-1 rounded-md backdrop-blur-sm font-semibold">
+                  {currentCase.deepDiveImageAlt}
+                </span>
+              </div>
+            </div>
+
+            <p className="text-sm text-foreground/90 leading-relaxed pt-2">
+              {currentCase.businessModel}
+            </p>
+          </div>
+
+          {/* Prominent Strategy Section (Displayed by Default without Tapping) */}
+          <div className="rounded-[var(--radius-card)] border border-emerald-500/40 bg-card p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-400 font-bold">
+                <Target className="size-4" />
+                <span>Documented Strategy & Execution ({currentCase.investor})</span>
+              </h3>
+              <span className="font-mono text-[10px] uppercase bg-emerald-500/20 text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-semibold">
+                Strategy Breakdown
+              </span>
+            </div>
+
+            {/* Prominent Strategy Image */}
+            <div className="relative rounded-xl overflow-hidden border border-border aspect-[16/9] shadow-md">
+              <Media 
+                src={currentCase.strategyImageSrc} 
+                alt={currentCase.strategyImageAlt}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
+                <span className="font-mono text-xs text-emerald-300 bg-black/60 px-3 py-1 rounded-md backdrop-blur-sm font-semibold">
+                  {currentCase.strategyImageAlt}
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-2">
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+                <span className="block font-mono text-xs uppercase tracking-wider text-emerald-400 font-bold mb-1">
+                  Master Investor Execution
+                </span>
+                <p className="text-xs text-foreground leading-relaxed">
+                  {currentCase.documentedDecision.investorAction}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-border bg-background p-4">
+                <span className="block font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">
+                  Strategy Lessons & Takeaways
+                </span>
+                <ul className="space-y-1.5">
+                  {currentCase.documentedDecision.lessons.map((lesson, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-muted-foreground">
+                      <span className="text-accent font-bold font-mono">{idx + 1}.</span>
+                      <span>{lesson}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
 
@@ -189,7 +264,7 @@ export default function CaseStudyPage() {
           </div>
         </div>
 
-        {/* Right Column: Interactive Pitch Decision Terminal & Master Reveal (5 cols) */}
+        {/* Right Column: Interactive Pitch Decision Terminal (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
           {/* Pitch Decision Card */}
           <div className="rounded-[var(--radius-card)] border border-border bg-card p-6 shadow-xl sticky top-6">
@@ -262,7 +337,7 @@ export default function CaseStudyPage() {
                     rows={2}
                     value={rationale}
                     onChange={(e) => setRationale(e.target.value)}
-                    placeholder="Document your investment thesis before discovering what the master investor did..."
+                    placeholder="Document your investment thesis..."
                     className="w-full rounded-xl border border-border bg-background p-3 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:outline-none"
                   />
                 </div>
@@ -272,11 +347,11 @@ export default function CaseStudyPage() {
                   className="btn-primary w-full py-3.5 text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2"
                 >
                   <CheckCircle2 className="size-4" />
-                  <span>Make Decision & Discover Outcome</span>
+                  <span>Register Your Pitch Choice</span>
                 </button>
               </form>
             ) : (
-              /* Decision Reveal View */
+              /* Decision Registered View */
               <div className="space-y-6">
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">
@@ -288,42 +363,18 @@ export default function CaseStudyPage() {
                   </p>
                 </div>
 
-                {/* Historical Master Investor Reveal */}
+                {/* Historical Master Investor Summary */}
                 <div className="rounded-xl border border-accent/40 bg-accent/5 p-5 space-y-4">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent font-bold">
                     <Award className="size-4" />
-                    <span>Historical Master Investor Action ({currentCase.investor})</span>
+                    <span>Historical Outcome & Return</span>
                   </div>
-                  <p className="text-xs text-foreground leading-relaxed font-mono">
-                    {currentCase.documentedDecision.investorAction}
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {currentCase.documentedDecision.companyOutcome}
                   </p>
-
-                  <div className="border-t border-border/60 pt-3">
-                    <span className="block font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-1">
-                      Historical Outcome & Return
-                    </span>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {currentCase.documentedDecision.companyOutcome}
-                    </p>
-                    <p className="text-xs font-bold text-accent font-mono mt-2">
-                      Historical Return: {currentCase.documentedDecision.returnSummary}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Key Lessons */}
-                <div className="rounded-xl border border-border bg-background p-4">
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-3">
-                    Master Investor Takeaways & Lessons
-                  </h4>
-                  <ul className="space-y-2">
-                    {currentCase.documentedDecision.lessons.map((lesson, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs text-muted-foreground">
-                        <span className="text-accent font-bold font-mono">{idx + 1}.</span>
-                        <span>{lesson}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-xs font-bold text-accent font-mono border-t border-border/60 pt-3">
+                    Historical Return: {currentCase.documentedDecision.returnSummary}
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-2">

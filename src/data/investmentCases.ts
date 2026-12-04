@@ -29,6 +29,10 @@ export interface InvestmentCase {
   investmentOpportunity: string;
   imageSrc: string;
   imageAlt: string;
+  deepDiveImageSrc: string;
+  deepDiveImageAlt: string;
+  strategyImageSrc: string;
+  strategyImageAlt: string;
   keyFinancials: FinancialMetric[];
   pitchPrompt: string;
   decisionOptions: {
@@ -57,6 +61,10 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     investmentOpportunity: "In 2002-2003, Titan's stock traded around ₹3 to ₹5 per share (adjusted). The market viewed Tanishq as a cash drain. Jhunjhunwala realized Tanishq had reached cash breakeven and Indian gold buying was at an inflection point toward trusted organized brands.",
     imageSrc: "https://img.b2bpic.net/free-photo/abstract-blur-bokeh-defocused-shopping-mall-interior-department-store_1203-9449.jpg",
     imageAlt: "Abstract blur and bokeh defocused shopping mall interior of department store",
+    deepDiveImageSrc: "photo://organized retail jewelry showroom interior with luxury gold displays",
+    deepDiveImageAlt: "Organized retail jewelry showroom interior with luxury gold displays",
+    strategyImageSrc: "photo://stock market chart with exponential growth trajectory and investor notes",
+    strategyImageAlt: "Stock market chart with exponential growth trajectory and investor notes",
     keyFinancials: [
       { label: "Market Capitalisation", value: "₹250 Crore" },
       { label: "Share Price (Adjusted)", value: "₹3.50" },
@@ -111,6 +119,10 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     investmentOpportunity: "Coke traded at a P/E of 15x earnings, generating an extraordinary 31% return on equity. Global unit volume was accelerating in Europe, Latin America, and Asia.",
     imageSrc: "https://img.b2bpic.net/free-photo/abstract-blur-bokeh-defocused-shopping-mall-interior-department-store_1203-9449.jpg",
     imageAlt: "Classic Coca-Cola glass bottles",
+    deepDiveImageSrc: "photo://global beverage bottling manufacturing plant conveyor line",
+    deepDiveImageAlt: "Global beverage bottling manufacturing plant conveyor line",
+    strategyImageSrc: "photo://warren buffett style financial balance sheet analysis with compounding returns",
+    strategyImageAlt: "Warren Buffett style financial balance sheet analysis with compounding returns",
     keyFinancials: [
       { label: "P/E Ratio", value: "15.2x" },
       { label: "Return on Equity (ROE)", value: "31%" },
@@ -165,6 +177,10 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     investmentOpportunity: "The See family offered the company for $30M. See's earned $4.2M pre-tax profit on just $8M of net tangible assets. Munger realized customers would accept price increases every year without switching brands.",
     imageSrc: "https://img.b2bpic.net/free-photo/valentine-s-chocolate-box_23-2151939207.jpg",
     imageAlt: "Valentines chocolate box",
+    deepDiveImageSrc: "photo://gourmet chocolate gift box and confectionary shop front",
+    deepDiveImageAlt: "Gourmet chocolate gift box and confectionary shop front",
+    strategyImageSrc: "photo://economic moat and pricing power business strategy diagram",
+    strategyImageAlt: "Economic moat and pricing power business strategy diagram",
     keyFinancials: [
       { label: "Acquisition Price", value: "$25 Million" },
       { label: "Pre-Tax Profit", value: "$4.2 Million" },
@@ -219,6 +235,10 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     investmentOpportunity: "Lynch noticed local stores were packed every day at 6 AM. Store-level economics showed franchisees recovered their initial investment in under 3 years, driving franchisee expansion demand.",
     imageSrc: "https://img.b2bpic.net/free-photo/elevated-view-donuts-package-disposal-cup-blue-background_23-2147909467.jpg",
     imageAlt: "Elevated view of donuts; package and disposal cup on blue background",
+    deepDiveImageSrc: "photo://fresh coffee and donuts breakfast quick service restaurant counter",
+    deepDiveImageAlt: "Fresh coffee and donuts breakfast quick service restaurant counter",
+    strategyImageSrc: "photo://peter lynch scuttlebutt retail store unit economics chart",
+    strategyImageAlt: "Peter Lynch scuttlebutt retail store unit economics chart",
     keyFinancials: [
       { label: "P/E Ratio", value: "12x" },
       { label: "Same-Store Sales Growth", value: "+8.5% YoY" },
@@ -273,6 +293,10 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     investmentOpportunity: "Northern Pipeline stock traded at $65 per share. Deep balance sheet analysis revealed Northern held $95 per share in liquid US Treasuries and railroad bonds tucked away in its balance sheet surplus that management refused to distribute.",
     imageSrc: "https://img.b2bpic.net/free-photo/portrait-oilfield-worker-standing-by-gas-pipe-construction-site_342744-364.jpg",
     imageAlt: "Portrait of an oilfield worker standing by gas pipe at construction site",
+    deepDiveImageSrc: "photo://industrial energy infrastructure natural gas pipeline valves",
+    deepDiveImageAlt: "Industrial energy infrastructure natural gas pipeline valves",
+    strategyImageSrc: "photo://benjamin graham value investing financial audit spreadsheet",
+    strategyImageAlt: "Benjamin Graham value investing financial audit spreadsheet",
     keyFinancials: [
       { label: "Stock Market Price", value: "$65 / Share" },
       { label: "Liquid Bonds Held", value: "$95 / Share" },
@@ -327,6 +351,10 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     investmentOpportunity: "At its 2017 IPO at ₹299/share, D-Mart boasted industry-leading sales per square foot (₹31,000/sq ft) and near-zero net debt.",
     imageSrc: "https://img.b2bpic.net/free-photo/abstract-blur-supermarket_1339-5843.jpg",
     imageAlt: "abstract blur in supermarket",
+    deepDiveImageSrc: "photo://modern discount supermarket aisle filled with shoppers",
+    deepDiveImageAlt: "Modern discount supermarket aisle filled with shoppers",
+    strategyImageSrc: "photo://everyday low price retail inventory cash flow velocity graph",
+    strategyImageAlt: "Everyday low price retail inventory cash flow velocity graph",
     keyFinancials: [
       { label: "IPO Issue Price", value: "₹299" },
       { label: "Sales / Sq Ft", value: "₹31,000 (Highest in India)" },
@@ -381,6 +409,10 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     investmentOpportunity: "In 2009, Atul Auto had a market cap of under ₹28 Crore, a debt-free balance sheet, and new leadership expanding distribution across North & East India.",
     imageSrc: "https://img.b2bpic.net/free-photo/photo-automobile-production-line-modern-car-assembly-plant-modern-hightech-automotive-industry_645730-760.jpg",
     imageAlt: "Photo of automobile production line Modern car assembly plant Modern and hightech automotive industry",
+    deepDiveImageSrc: "photo://three wheeler auto rickshaw manufacturing assembly line",
+    deepDiveImageAlt: "Three wheeler auto rickshaw manufacturing assembly line",
+    strategyImageSrc: "photo://small cap turnaround financial stock growth chart",
+    strategyImageAlt: "Small cap turnaround financial stock growth chart",
     keyFinancials: [
       { label: "Market Capitalisation", value: "₹28 Crore" },
       { label: "P/E Valuation", value: "4.5x" },
@@ -435,6 +467,10 @@ export const INVESTMENT_CASES: InvestmentCase[] = [
     investmentOpportunity: "In 2011, WhatsApp had 20 Million active users growing purely via viral word-of-mouth. The founders refused banner ads and demanded investor non-interference.",
     imageSrc: "https://img.b2bpic.net/free-photo/closeup-portrait-silly-beautiful-blond-european-woman-yellow-hoodie-smiling-mobile-phone-displ_1258-115978.jpg",
     imageAlt: "Closeup portrait silly beautiful blond european woman in yellow hoodie smiling at mobile phone displ",
+    deepDiveImageSrc: "photo://mobile smartphone user typing instant messages with high engagement",
+    deepDiveImageAlt: "Mobile smartphone user typing instant messages with high engagement",
+    strategyImageSrc: "photo://venture capital tech startup valuation growth curve",
+    strategyImageAlt: "Venture capital tech startup valuation growth curve",
     keyFinancials: [
       { label: "Active User Base (2011)", value: "20 Million" },
       { label: "Engineering Team Size", value: "55 Engineers" },
